@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>AI Document Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Document Analyzer</h1>
+
+        <p>Upload your documents and ask questions.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="notice">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+
+        <div class="card">
+
+            <h2>Upload Document</h2>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <input type="file" name="document"
+                       accept=".pdf,.docx,.txt" required>
+
+                <button type="submit">Upload</button>
+
+            </form>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Uploaded Documents</h2>
+
+            {% for document in documents %}
+                <p>{{ document }}</p>
+            {% else %}
+                <p>No documents uploaded yet.</p>
+            {% endfor %}
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Chat with Documents</h2>
+
+            {% for message in messages %}
+
+                <div class="{{ message.role }}">
+                    <strong>{{ message.role }}:</strong>
+                    <p>{{ message.content }}</p>
+                </div>
+
+            {% endfor %}
+
+
+            <form method="POST">
+
+                <input type="text"
+                       name="question"
+                       placeholder="Ask something about your document..."
+                       required>
+
+                <button type="submit">Ask AI</button>
+
+            </form>
+
+            <a href="{{ url_for('new_chat') }}">Start New Chat</a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
